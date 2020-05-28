@@ -1,5 +1,5 @@
-Who is responsible for Unit Test??
-    A Developer should write unit tests. not test engineeer
+Who is responsible for the Unit Test??
+    A Developer should write unit tests. not test engineer
 
 Four bigest untastable 
 =======================
@@ -9,22 +9,23 @@ Four bigest untastable
 4. Law of demeter violation.
 
 
+
 1. LOCATION OF NEW OPERATOR
 ---------------------
 
     e.g: Testing class need to know about the class to test, but
-            a class to test may have the other dependecies,
-            and those dependencies also have other dependecies.
+            a class to test may have the other dependencies,
+            and those dependencies also have other dependencies.
         Test driver <=> Class under test -> dependecies...
 
     Note:
-        In order to test a class you need to be able to control
+        To test a class you need to be able to control
         the instantiation process.
 
-        In order to control the instantiation of an object you need
+        To control the instantiation of an object you need
         to create seams
         a seam: is a virtual method call
-        an offical definition of seam: 
+        an official definition of the seam: 
             A seam is a place where you can alter behavior in your
             program without editing that place.
 
@@ -58,18 +59,18 @@ Four bigest untastable
             }
         } 
 
-        - As you can see there's no to controll how the object 
-        are binded together.
+        - As you can see there's no to control how the object 
+        are bound together.
 
         flaw 1:
-            This may be easy instantiate but if Kitchen represents
+            This may be easily instantiated but if Kitchen represents
             something expensive such as file/database access it is 
             not very testable, since we could not replace the 
             Kitchen and Bedroom with a test double 
 
         flaw 2:
-            This design is brittle, because you can never 
-            polymorphically replace the behaviour of 
+            This design is brittle because you can never 
+            polymorphically replace the behavior of 
             Kitchen or Bedroom in the House.
 
 
@@ -101,14 +102,14 @@ Four bigest untastable
 2. COST OF CONSTRUCTION:
     ------------------
      - To test a method you first need to instantiate an object:
-        - Work inside contructors has no seams
+        - Work inside contractors has no seams
             . Can't override 
             . Your test must successfully navigate the constructor maze.
-     -  Do as little work in a contructor as possible.
+     -  Do as little work in a constructor as possible.
 
     Recommendation:
         A constructor should do nothing else but assign
-        the dependecies to a field.
+        the dependencies to a field.
 
      Reason:
         - Everything in a constructor is executed every time a 
@@ -140,8 +141,7 @@ Four bigest untastable
             Passing a file, when all that is ultimately needed is an engine.
         
         // Flaw 2:
-            Every test will need access to a file when a Car constructor
-            is called. This is slow, and prevents tests from being true unit test.
+            Every test will need access to a file when a Car constructor is called. This is slow and prevents tests from being true unit test.
 
         GOOD:
         -----
@@ -197,13 +197,10 @@ Four bigest untastable
 
         // flaw 1:
             To run the test you'll have to depend on global variable FLAG_PORT
-            in order to instantiate the class. this will make your test hard
-            as the order of test matters.
+            to instantiate the class. this will make your test hard as the order of test matters.
         
         // flaw 2:
-            Depending on a statically accessed flag prevents you from 
-            running tests in parallel. Because parallel running tests would
-            change the value of flag.  
+            Depending on a statically accessed flag prevents you from running tests in parallel. Because parallel running tests would change the value of the flag.  
 
         SOLUTION:
         ---------
@@ -248,22 +245,22 @@ Four bigest untastable
         int a = new X().doSomething();
         int b = new X().doSomething();
 
-       a == b : yes if they don't share the global states 
-       a != b : yes if they do share the global states. 
+       a == b: yes if they don't share the global states 
+       a != b: yes if they do share the global states. 
 
        // for testing this problematic because when you run 
        // test individually they pass, but when you run 
        // test together, only the first passes.
 
 
-       // Global state from testing point of view is a REAL problem.
-       // because our test cases are affected by the external factors.
+       // Global state from a testing point of view is a REAL problem.
+       // because our test cases are affected by external factors.
 
-        - Multiple execution can produce different result.
+        - Multiple executions can produce a different result.
             - Flakiness
             - Order of test matters 
             - Can not run tests in parallel
-        - Unbounded location of state
+        - Unbounded location of the state
 
     
     Couple of hidden Global states inside the JVM that are hard to test:
@@ -430,20 +427,20 @@ Four bigest untastable
 
             AdminDashboard admin = new AdminDashboard(new MockLoginService());
 
-            //... now all test will be small and fast.
+            //... now all tests will be small and fast.
         }
 
 
 
 4. SERVICE LOCATOR & THE LAW OF DEMETER VIOLATION:
 
-    Law of demeter states that: 
+    Law of Demeter states that: 
         - each unit should have only limited knowledge about other units.
         - only units closely related to the current unit.
         - each unit should only talk to its friends; don't talk to strangers.
         - only talk to your immediate friends.
 
-    i.e you should not obtain depencies through your depencies.
+    i.e you should not obtain dependencies through your dependencies.
     
         e.g of LoD violation:
             this.getA().getB().doSomething();
@@ -451,7 +448,7 @@ Four bigest untastable
     Service locator:
         - aka Context
         - Better than a Singleton (because you have a single place to instantiate classes.)
-            - If you had static look up of services this is an improvement.
+            - If you had a static lookup of services this is an improvement.
               it is tastable but not pretty.
         - Hides true dependencies. 
 
@@ -475,7 +472,7 @@ Four bigest untastable
 
         // notice:
         Local is a class or interface implemented by Door, Window, and Roof classes.
-        and that class has methods returns then instance of each class.
+        and that class has methods returns then the instance of each class.
 
 
         SOLUTION:
