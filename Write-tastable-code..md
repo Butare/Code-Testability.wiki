@@ -118,24 +118,26 @@ Four bigest untastable
         - A constructor can not be overriden, so you can override it 
         and use some contents.
 
-    1. EXAMPLE OF A CONTRUCTOR THAT DOES A WORK:
+    1. EXAMPLE OF A CONSTRUCTOR THAT DOES A WORK:
         BAD:
         ----
-        class Car {
+        
+        `class Car {
             Engine engine;
             Car(File file) {
                 String model = readEngineModel(file);
                 engine = new EngineFactor().create().(model);
             }
-        }
-        // Testing method would like this:
-        public void testNoSeamForFakeEngine() {
-            //!! I have using files in unit tests
-            File file = new File("test.config");
+          }
+          `
+// Testing method would like this:
+ public void testNoSeamForFakeEngine() {
+     //!! I have using files in unit tests
+     File file = new File("test.config");
 
-            // I want to test with fake engine but i can't 
-            // since the EngineFactory only knows how to make real engines.
-        }
+       // I want to test with fake engine but i can't 
+       // since the EngineFactory only knows how to make real engines.
+  }
 
         // Flaw 1:
             Passing a file, when all that is ultimately needed is an engine.
